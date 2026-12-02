@@ -1,0 +1,31 @@
+{
+  "Logistic Regression": {
+    "clf__C": 8.471801418819979
+  },
+  "Decision Tree": {
+    "clf__min_samples_leaf": 5,
+    "clf__max_depth": 10
+  },
+  "Random Forest": {
+    "clf__min_samples_leaf": 5,
+    "clf__max_features": "sqrt",
+    "clf__max_depth": 30
+  },
+  "Linear SVM": {
+    "clf__estimator__C": 3.9676050770529883
+  },
+  "XGBoost": {
+    "clf__colsample_bytree": 0.7,
+    "clf__learning_rate": 0.04296748115469074,
+    "clf__max_depth": 8,
+    "clf__n_estimators": 500,
+    "clf__subsample": 1.0
+  },
+  "LightGBM": {
+    "clf__colsample_bytree": 0.7,
+    "clf__learning_rate": 0.05866112598823573,
+    "clf__min_child_samples": 100,
+    "clf__n_estimators": 500,
+    "clf__num_leaves": 63
+  }
+}

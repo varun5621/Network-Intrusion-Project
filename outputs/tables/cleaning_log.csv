@@ -1,0 +1,10 @@
+step,finding,action
+Names and text values,0 column name(s) with extra spaces; 0 rows labelled 'Backdoors',nothing to change (text values are always trimmed as a safeguard)
+Infinite values,0 infinite values in total,nothing to do
+Missing values,"0 missing cells in train, 0 in test (after step 3.2)",none missing; the imputers stay in the pipeline so the dashboard can still handle gaps in new data
+Target columns,label has only 0/1 values; label and attack_cat consistent: True,kept as is
+Categorical columns,"levels: proto=133 (128 rarer than 1%), service=13 (7 rarer than 1%), state=9 (5 rarer than 1%); rows with '-': {'service': 94168, 'state': 0}",kept '-' as its own category (it means 'not used'); rare levels are grouped and unseen test levels are handled by the one-hot encoder
+Duplicates,"82,984 exact duplicate training rows (47.3%); 25.3% of test rows also occur in training",removed exact duplicates from the TRAINING data only (identical rows in different cross-validation folds would inflate scores); the test set is left untouched
+Conflicting rows,518 rows share identical features but have different labels,kept and reported (cannot tell which label is right)
+Skew and outliers,26 of 31 numeric features are strongly skewed (|skewness| > 2),"no rows deleted (extreme traffic values are often the attacks themselves); signed log transform for linear models, tree models need no scaling"
+Identifiers and leakage,"'id' is an identifier, 'attack_cat' is label-derived; single-feature screen flagged 0 feature(s) with AUC >= 0.98",dropped 'id' and 'attack_cat' from the inputs; no feature alone gives the label away
